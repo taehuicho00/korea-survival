@@ -3197,6 +3197,60 @@ function saveShareCard(o,btn,msg){
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 
+// ===================== 그림 교체 (ChatGPT 일러스트) =====================
+// 깃허브 페이지(또는 로컬 테스트)에서만 그림 파일을 쓰고, 그 밖(아티팩트 등)에서는 기존 벡터 그림을 그대로 씁니다.
+const ART_ON=typeof location!=='undefined'&&(/github\.io$/.test(location.hostname)||location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+const ART_BASE=typeof location!=='undefined'&&/\/(zh|en)\//.test(location.pathname)?'../assets/':'assets/';
+const ART_CACHE={};
+// 그림을 data URL로 받아 두면 공유 카드(SVG→PNG 변환)에서도 그림이 보입니다
+function artURL(path){
+  const u=ART_BASE+path;
+  if(ART_CACHE[u])return ART_CACHE[u];
+  if(!ART_CACHE['~'+u]&&typeof fetch==='function'){
+    ART_CACHE['~'+u]=1;
+    fetch(u).then(r=>r.ok?r.blob():Promise.reject()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(d=>{ART_CACHE[u]=d}).catch(()=>{});
+  }
+  return u;
+}
+const ART_OUTFITS=new Set(["padding", "coat", "hoodie", "suit", "idol", "gamer", "jersey", "chef", "army", "police", "farmer", "artist", "pajama", "office", "fire", "mourn", "wedding", "casual"]);
+const ART_BG=new Set(["bedroom", "cafe", "city", "classroom", "exam", "funeral", "hall", "home", "hospital", "night", "office", "pcbang", "stage", "street", "subway", "track", "wedding", "yard"]);
+const ART_PROPBOX={"chrys": [-9.4, -39.4, 18.8, 39.4, 1.2], "podium": [-30, -64, 60, 70.6, 1.2], "heart": [-8.4, -6.8, 16.8, 15.8, 1.2], "books": [-26, -32, 53, 37.7, 1.2], "contractX": [-22.9, -62.1, 52, 64.5, 1.2], "money": [-26, -34, 58, 39.7, 1.2], "camera": [-22, -63, 44, 67.8, 1.2], "easel": [-26, -70, 52, 75.7, 1.2], "boss": [-24, -80, 62, 85.3, 1.2], "frame": [-30.2, -41.6, 53.9, 45.8, 1.2], "hospitalbed": [-60, -50, 120, 62.8, 1.05], "shadows": [0, -99, 106, 99, 1.0], "chartup": [-36, -52, 72, 52, 1.0], "cat": [-22.5, -39, 51.5, 43.8, 1.2], "shoes": [-18, -14, 38, 18, 1.2], "pencil": [-17.6, -27.5, 29.2, 44.6, 1.2], "laptop": [-30, -38, 60, 44.6, 1.2], "robot": [-22, -77.2, 44, 82, 1.2], "cookie": [-20, -33.5, 40, 37.9, 1.2], "box": [-26, -60, 52, 65.7, 1.2], "chips": [-10, -23, 50, 23, 1.2], "clock": [-17, -17, 34, 34, 1.2], "trophy": [-22.4, -42, 44.7, 45.5, 1.2], "ambulance": [-48, -68, 96, 78.6, 1.05], "chartdown": [-36, -52, 72, 52, 1.0], "pot": [-36, -54, 72, 60.2, 1.2], "house": [-30, -56, 60, 62.6, 1.2], "sprout": [-28, -43.4, 56, 49.5, 1.2], "bolt": [-10, -22, 24, 44, 1.2], "bed": [-54, -42, 108, 53.9, 1.05], "boxes": [-28, -64, 56, 70.2, 1.2], "ring": [-11, -20, 22, 31, 1.2], "coins": [-16, -36.5, 42, 40, 1.2], "redtag": [-16, -11, 32, 22, 1.2], "mic": [-16, -78, 32, 81.5, 1.2], "monitor": [-30, -52, 60, 57.7, 1.2], "ballot": [-22, -48, 44, 52.8, 1.2], "flask": [-18, -40, 36, 44, 1.2]};
+const ART_AGE=['8','14','17','30'],ART_H=[.80,.89,.96,1];
+if(ART_ON){
+  const _avatarSVG=avatarSVG;
+  avatarSVG=function(o){
+    try{
+      const st=Math.max(0,Math.min(3,o.stage??3)),m=Math.max(0,Math.min(3,o.mood||0)),of=o.outfit||'kid',g=o.g==='여'?'f':'m';
+      const key=st<3?ART_AGE[st]+'_'+m:(ART_OUTFITS.has(of)&&of!=='office'?'o_'+of:'30_'+m);
+      const href=artURL('c/'+g+'/'+key+'.webp');
+      if(o.bg){
+        const id=uid();
+        return `<svg viewBox="8 0 84 84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="캐릭터"><defs>${gRad(id+'bg',[[0,shade(o.bg,.25)],[1,shade(o.bg,-.08)]],.5,.3,.8)}<clipPath id="${id}cl"><rect x="8" y="0" width="84" height="84"/></clipPath></defs><rect x="8" y="0" width="84" height="84" fill="url(#${id}bg)"/><g clip-path="url(#${id}cl)"><image href="${href}" x="8" y="5" width="84" height="150" preserveAspectRatio="xMidYMin meet"/></g></svg>`;
+      }
+      const H=126*ART_H[st],top=127-H;
+      let fx='';
+      if(st===3&&key.startsWith('o_')){
+        if(m>=2)fx+=`<path d="M70 ${(top+H*.10).toFixed(1)} c3 5 4.5 7.5 4.5 9.5 a4.5 4.5 0 0 1 -9 0 c0 -2 1.5 -4.5 4.5 -9.5z" fill="#9FD3FF" stroke="#1F2430" stroke-width="1"/>`;
+        if(m>=3)fx+=`<path d="M38 ${(top-2).toFixed(1)} v-6 M50 ${(top-4).toFixed(1)} v-7 M62 ${(top-2).toFixed(1)} v-6" stroke="#5A5F73" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
+      }
+      return `<svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="캐릭터" overflow="visible"><g class="av-bob"><ellipse cx="50" cy="127" rx="22" ry="3.8" fill="#000" opacity=".16"/><image href="${href}" x="0" y="${top.toFixed(1)}" width="100" height="${H.toFixed(1)}" preserveAspectRatio="xMidYMax meet"/>${fx}</g></svg>`;
+    }catch(e){return _avatarSVG(o)}
+  };
+  for(const k of Object.keys(BG)){
+    if(!ART_BG.has(k))continue;
+    BG[k]=u=>`<image href="${artURL('bg/'+k+'.webp')}" x="0" y="0" width="320" height="200" preserveAspectRatio="xMidYMid slice"/>`;
+    if(typeof FG!=='undefined')FG[k]=()=>'';
+  }
+  for(const [k,bb] of Object.entries(ART_PROPBOX)){
+    const [bx,by,bw,bh,sc]=bb;
+    PROP[k]=(x,y,a)=>{
+      const s=(k==='heart'&&typeof a==='number')?a:1,rot=(k==='redtag'&&typeof a==='number')?a:0;
+      const w=bw*sc,h=bh*sc,cx=bx+bw/2,bot=by+bh;
+      return `<g transform="translate(${x} ${y}) scale(${s})${rot?` rotate(${rot})`:''}"><image href="${artURL('p/'+k+'.webp')}" x="${(cx-w/2).toFixed(1)}" y="${(bot-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMax meet"/></g>`;
+    };
+  }
+}
+
 // ===================== 부팅 =====================
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!$('sheetCard').querySelector('#ok,#go'))closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden&&!$('sheetCard').querySelector('#ok,#go'))closeSheet()});
