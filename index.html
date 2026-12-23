@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-m6bsUGJL06bNbQqGnYycNaBc2fizv7f/mCbH5/VO/98=' 'sha256-TnkfyZES0c9u3pzO3zo7k56L9tF65+tXt8Dokx/cG7I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yjqvVXB29vVDm38c5BJ7Wvl9u/wFEcWkPUo4/rZZOcA=' 'sha256-TnkfyZES0c9u3pzO3zo7k56L9tF65+tXt8Dokx/cG7I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국에서 살아남기</title>
 <meta name="description" content="여덟 살 입학식부터 서른다섯 살 통장 잔고까지. 진로 40가지, 직업 150종, 로또 1등 814만분의 1. 한국 인생 시뮬레이션 웹게임.">
@@ -3593,7 +3593,7 @@ function spread(){
   if(n>1&&at>0){if(n>10)card.classList.add('m3');else if(n>5)card.classList.add('m2');ps=lay(2,[at]);ps[1].prepend(el(`<p class="pgh">${UI.pick}</p>`))}
   else{
     // 높이가 가장 고르게 나뉘는 곳에서 쪽을 넘겨요 (제목과 그림은 첫 쪽에, 이름표만 홀로 남지 않게)
-    const lo=1+Math.max(...['.scene,.chatroom','.label','h2,h3'].map(q=>kids.findIndex(e=>e.matches(q)))),ok=i=>i>=lo&&i<kids.length&&!kids[i-1].matches('.label')||i===lo;
+    const lo=1+Math.max(...['.scene,.chatroom','.label','h2,h3','.statgrid'].map(q=>kids.findIndex(e=>e.matches(q)))),ok=i=>i>=lo&&i<kids.length&&!kids[i-1].matches('.label')||i===lo;
     const best=k=>{lay(k,[kids.length]);const h=kids.map(e=>e.offsetHeight+16),sum=(a,b)=>h.slice(a,b).reduce((t,v)=>t+v,0)+(kids.slice(a,b).every(e=>e.matches('.btn'))?90:0);let r=null,m=1e9;
       for(let i=lo;i<kids.length;i++){if(!ok(i))continue;if(k===2){const v=Math.max(sum(0,i),sum(i));if(v<m)m=v,r=[i]}else for(let j=i+1;j<kids.length;j++){if(!ok(j))continue;const v=Math.max(sum(0,i),sum(i,j),sum(j));if(v<m)m=v,r=[i,j]}}return r};
     const two=best(2);if(!two){lay(1,[]);card.append(...kids);has('.pg').remove();card.classList.remove('wide');return}
