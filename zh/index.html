@@ -3221,7 +3221,7 @@ if(ART_ON){
   const _avatarSVG=avatarSVG;
   avatarSVG=function(o){
     try{
-      const st=Math.max(0,Math.min(3,o.stage??3)),m=[0,1,2,3,2,3,0,2][o.mood||0]??1,of=o.outfit||'kid',g=o.g==='여'?'f':'m';
+      const st=Math.max(0,Math.min(3,o.stage??3)),m=[0,1,2,3,2,3,0,2][o.mood||0]??1,of=o.outfit||'kid',g=/^(여|女|F)/.test(o.g)?'f':'m';
       const key=st<3?ART_AGE[st]+'_'+m:(ART_OUTFITS.has(of)&&of!=='office'?'o_'+of:'30_'+m);
       const href=artURL('c/'+g+'/'+key+'.webp');
       if(o.bg){
