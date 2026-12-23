@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UQa1o1289JCYR9pa8mQM807ZotwVJdsm6EsGgT33yxY=' 'sha256-TnkfyZES0c9u3pzO3zo7k56L9tF65+tXt8Dokx/cG7I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-m6bsUGJL06bNbQqGnYycNaBc2fizv7f/mCbH5/VO/98=' 'sha256-TnkfyZES0c9u3pzO3zo7k56L9tF65+tXt8Dokx/cG7I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한국에서 살아남기</title>
 <meta name="description" content="여덟 살 입학식부터 서른다섯 살 통장 잔고까지. 진로 40가지, 직업 150종, 로또 1등 814만분의 1. 한국 인생 시뮬레이션 웹게임.">
@@ -260,7 +260,7 @@ p{text-wrap:pretty}
 .sheet.ux-closing{background:transparent;pointer-events:none}
 .sheet.ux-closing .sheet-card{transform:translateY(105%);transition:transform .2s var(--e-in)}
 @media (min-width:640px){.sheet.ux-closing .sheet-card{transform:translateY(18px);opacity:0;transition:transform .18s var(--e-in),opacity .18s}}
-.sheet-card>.scene:first-child,.sheet-card>.ux-x+.scene{margin:-22px -18px 0;border-radius:14px 14px 0 0;max-width:none}
+.sheet-card>.scene:first-child,.sheet-card>.ux-x+.scene,.sheet-card>.pg>.scene:first-child{margin:-22px -18px 0;border-radius:14px 14px 0 0;max-width:none}
 @media (min-width:640px){.sheet-card>.scene:first-child,.sheet-card>.ux-x+.scene{border-radius:12px 12px 0 0}}
 .sheet-card.has-x>.label:first-of-type,.sheet-card.has-x>h2:first-child{padding-right:52px}
 .ux-x{position:sticky;top:-10px;z-index:6;align-self:flex-end;margin:-12px -8px -48px auto;width:44px;height:44px;border:0;border-radius:8px;background:color-mix(in srgb,var(--card) 88%,transparent);display:grid;place-items:center;color:var(--ink)}
@@ -271,7 +271,7 @@ p{text-wrap:pretty}
 .lead{margin:0;font-size:16.5px;line-height:1.7}
 .opt{display:flex;flex-direction:column;gap:3px;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:14px 16px;width:100%;min-height:60px;justify-content:center}
 .opt strong{font-size:16.5px;font-weight:700;line-height:1.45}.opt small{font-size:14.5px;color:var(--muted);line-height:1.55}
-.opt[disabled]{opacity:.55;cursor:not-allowed;background:var(--soft)}
+.opt[disabled]{cursor:not-allowed;background:var(--soft);border-style:dashed}.opt[disabled] strong{color:var(--muted)}
 .fit{display:grid;grid-template-columns:1fr 3.2em;gap:10px;align-items:center;margin-top:5px}.fit .tiny{color:var(--ink);font-weight:700;text-align:right}
 .result{border-left:4px solid var(--stamp);background:var(--soft);border-radius:0 6px 6px 0;padding:15px 16px;font-weight:600;font-size:16.5px;line-height:1.65}
 .result.big{font-size:17.5px}
@@ -313,7 +313,7 @@ p{text-wrap:pretty}
 .run b{font-weight:700}.run b.great{color:var(--good)}.run b.fail{color:var(--stamp)}
 .awards{display:flex;flex-wrap:wrap;gap:7px}
 .award{font-size:14px;font-weight:700;border:1.5px solid var(--stamp);color:var(--stamp);border-radius:6px;padding:2px 9px}
-.comment{font-family:var(--f-hand);font-size:23px;line-height:1.45;margin:0}
+.comment{font-family:var(--f-hand);font-size:23px;line-height:1.45;margin:0}:lang(ko) .comment{font-size:25px;line-height:1.42}
 .exam{display:flex;flex-direction:column;border-top:1.5px solid var(--rule)}
 .subj{display:grid;grid-template-columns:minmax(0,1fr) auto 4.4em;gap:10px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
 .subj strong{font-size:16px;font-weight:700}
@@ -392,7 +392,7 @@ textarea.copy{width:100%;min-height:130px;border:1px solid var(--line);border-ra
 @media (prefers-reduced-motion:no-preference){.dots i{animation:dot-in .3s both;animation-delay:var(--d)}@keyframes dot-in{from{opacity:0}}
   .fourcut.develop>div .ph svg{animation:develop .9s ease-out both}.fourcut.develop>div:nth-child(2) .ph svg{animation-delay:.18s}.fourcut.develop>div:nth-child(3) .ph svg{animation-delay:.36s}.fourcut.develop>div:nth-child(4) .ph svg{animation-delay:.54s}
   @keyframes develop{0%{opacity:0;filter:brightness(1.9) saturate(.2)}100%{opacity:1;filter:none}}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
 .langsw.inst{display:none}html.can-install .langsw.inst{display:inline-flex}@media (display-mode:standalone){.langsw.inst{display:none!important}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* 세 칸을 오가는 막대 */
@@ -409,7 +409,7 @@ textarea.copy{width:100%;min-height:130px;border:1px solid var(--line);border-ra
 .tic{display:grid;place-items:center;color:var(--ink);line-height:0;margin-bottom:3px}
 
 /* 시트의 마지막 버튼은 스크롤해도 늘 보이게 */
-.sheet-card>#ok:last-child,.sheet-card>#go:last-child{position:sticky;bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 7px var(--card),0 34px 0 9px var(--card)}
+.sheet-card>#ok:last-child,.sheet-card>#go:last-child{position:sticky;bottom:0;z-index:3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 7px var(--card),0 34px 0 9px var(--card)}
 
 .pickhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-top:-6px}
 .slotbar{margin-top:0}
@@ -466,6 +466,47 @@ textarea.copy{width:100%;min-height:130px;border:1px solid var(--line);border-ra
   .ux-chip.g,.ux-chip.b,.ux-chip.w,.chatroom,.sysmsg,.seg button[aria-pressed="true"],.region[aria-pressed="true"],.type[aria-pressed="true"],.slotbar button[aria-current],.act[aria-pressed="true"]{background:var(--soft)}
   .ux-x{background:var(--card)}.sysmsg{color:var(--ink)}
 }
+
+/* ---------- PC: 창을 펼친 서류 두 쪽으로 ---------- */
+.pg{display:contents}.pg>*{flex-shrink:0}.pgh{display:none}
+@media (min-width:1040px){
+  .sheet:has(.wide){padding-block:20px}
+  .sheet-card.wide{max-width:1000px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .sheet-card.wide.n3{max-width:1280px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet-card.wide.m2{max-width:1120px;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+  .sheet-card.wide.m3{max-width:1280px;grid-template-columns:minmax(0,360px) minmax(0,1fr)}
+  .wide>.pg{grid-row:1;display:flex;flex-direction:column;gap:16px;padding:22px 24px;min-width:0}
+  .wide>.pg:nth-of-type(1){grid-column:1}.wide>.pg:nth-of-type(2){grid-column:2}.wide>.pg:nth-of-type(3){grid-column:3}
+  .wide>.pg+.pg{border-left:1px solid var(--line)}
+  .wide>.pg>*{flex-shrink:0}
+  .wide>.pg>.scene:first-child{margin:-22px -24px 0;border-radius:12px 0 0 0;max-width:none}
+  .wide>.pg>.push{margin-top:auto}
+  .wide>.pg.mid{justify-content:center}
+  .wide.n3 .report>.seal{top:-2px;right:0;font-size:16px}
+  .wide>.ux-x,.sheet-card.has-art.wide>.ux-x{grid-row:1;grid-column:-2/-1;justify-self:end;align-self:start;position:sticky;top:12px;margin:12px 12px 0 0;background:var(--soft);color:var(--ink)}
+  .wide.has-x>.pg:last-of-type:not(:has(>.pgh)){padding-top:66px}
+  .wide .pgh{display:flex;align-items:center;min-height:32px;margin:2px 52px -4px 0;font-size:15px;font-weight:600;color:var(--muted)}
+  .wide>.pg>.col{flex:1 1 auto;gap:10px}
+  .wide>.pg>.col>.opt{flex:1 1 auto;max-height:128px}
+  /* 성공 가능성은 오른쪽에 세로로 맞춰 한눈에 비교 */
+  .wide:not(.m2):not(.m3)>.pg>.col>.opt:has(>.fit){display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:16px;align-content:center}
+  .wide:not(.m2):not(.m3)>.pg>.col>.opt:has(>.fit)>:not(.fit){grid-column:1}
+  .wide:not(.m2):not(.m3)>.pg>.col>.opt>.fit{grid-column:2;grid-row:1/span 2;align-self:center;margin:0;gap:8px;grid-template-columns:1fr 2.9em}
+  .wide.m2>.pg>.col,.wide.m3>.pg>.col{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wide.m3>.pg>.col{grid-template-columns:repeat(auto-fit,minmax(236px,1fr))}
+  .wide.m2>.pg>.col>.opt,.wide.m3>.pg>.col>.opt{max-height:none}
+  .sheet-card.tight:not(.wide){padding-block:14px;gap:10px}
+  .wide.tight>.pg{padding-block:16px;gap:12px}.wide.tight>.pg>.scene:first-child{margin-top:-16px}.wide.tight .report+.statgrid{margin-top:-13px}
+  .wide.tight>.pg>.col{gap:8px}.wide.tight .opt{padding-block:10px}.wide.tight .pgh{margin-top:4px}
+  .wide>.pg>#ok:last-child,.wide>.pg>#go:last-child{position:sticky;bottom:16px;z-index:3;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 0 7px var(--card),0 34px 0 9px var(--card)}
+}
+.opt:nth-child(n+10)::after{display:none}
+
+.more{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom,0px));height:0;margin:-16px -18px 0;z-index:4;pointer-events:none;transition:opacity .16s}
+.more::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;background:linear-gradient(to top,rgba(20,28,52,.2),transparent)}
+.more.off{opacity:0}
+@media (min-width:640px){.more{bottom:-20px}}
+@media (min-width:1040px){.wide .more{bottom:0;margin:-16px -24px 0}}
 :root{--f-display:"Hahmlet","AppleMyungjo","Batang","Noto Serif KR",serif;--f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--f-hand:"Nanum Pen Script","Apple SD Gothic Neo",cursive}
 body{word-break:keep-all;overflow-wrap:break-word}
 </style>
@@ -1276,8 +1317,8 @@ const iconSVG=id=>`<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="
 // 상황별 그림 조합 — 소품 좌표는 바닥 중심. 캐릭터는 x160(c) · 100(l) · 220(r), 발 y190.
 const ACT_ART={hak:['classroom',()=>PROP.books(60,124)+PROP.paper(258,124,'100')],self:['night',()=>''],read:['bedroom',()=>PROP.books(40,132)],sci:['classroom',()=>PROP.flask(258,124)],
  debate:['classroom',()=>PROP.podium(74,186)],code:['bedroom',()=>PROP.laptop(40,132)],tkd:['track',()=>''],elite:['track',()=>PROP.trophy(250,186)],art:['cafe',()=>PROP.easel(250,186)],music:['stage',()=>PROP.mic(248,186)],
- dance:['stage',()=>PROP.sparkle(60,60,1.4)+PROP.sparkle(270,50)],cook:['home',()=>PROP.pot(70,186)],play:['street',()=>''],game:['pcbang',()=>''],yt:['bedroom',()=>PROP.camera(70,186)],care:['street',()=>PROP.heart(250,100,1.6)],
- look:['street',()=>PROP.sparkle(250,80,1.2)],farm:['yard',()=>PROP.sprout(250,186)],rest:['bedroom',()=>''],job:['cafe',()=>PROP.coins(110,100)]};
+ dance:['stage',()=>PROP.sparkle(60,60,1.4)+PROP.sparkle(270,50)],cook:['kitchen',()=>PROP.pot(70,186)],play:['street',()=>''],game:['pcbang',()=>''],yt:['bedroom',()=>PROP.camera(70,186)],care:['street',()=>PROP.heart(250,100,1.6)],
+ look:['street',()=>PROP.sparkle(250,80,1.2)],farm:['farm',()=>PROP.sprout(250,186)],rest:['bedroom',()=>''],job:['cafe',()=>PROP.coins(110,100)]};
 const EV_ART={
  newkid:['classroom',()=>'',1,'c'],yoonjung:['classroom',()=>PROP.phone(258,124,'REC'),0,'c'],banjang:['classroom',()=>PROP.ballot(70,186),1,'c'],dzk:['street',()=>PROP.cookie(250,186),6,'c'],
  bfffight:['hall',()=>PROP.speech(232,60,'흥!'),7,'c'],parents:['home',()=>PROP.speech(226,56,'의대 가자'),2,'c'],gpt:['bedroom',()=>PROP.laptop(40,132)+PROP.robot(250,186),4,'c'],puberty:['bedroom',()=>PROP.speech(220,56,'잔소리 그만!'),7,'c'],
@@ -2873,7 +2914,7 @@ const BOOMS=[
  {id:'viral',need:()=>tag('creator')>=4,art:['bedroom',()=>PROP.camera(70,186)+PROP.chartup(250,186),0],title:'역주행',desc:()=>'고등학생 때 올린 숏폼 영상이 갑자기 역주행해서 조회수 800만이 됐어요.',opts:[
    {l:'채널을 다시 키운다',s:'운',p:.35,run:()=>R()<.35+S.st.luck/400?(S.ad.sal+=4000,S.ad.flags.viral=1,{t:'광고 협찬이 들어오기 시작했어요. 본업보다 부업이 바빠요.',fx:'수입 +4천만'}):{t:'반짝 화제였어요. 한 달 만에 조용해졌어요.',fx:''}},
    {l:'흑역사라 지운다',s:'',run:()=>({t:'지웠는데 캡처본이 계속 돌아다녀요.',fx:''})}]},
- {id:'land',need:()=>S.flags.grandma||S.flags.landRural,art:['yard',()=>PROP.house(250,186),1],title:'할머니의 땅',desc:()=>'할머니가 남기신 시골 밭이 신도시 개발 지역에 들어간대요.',opts:[
+ {id:'land',need:()=>S.flags.grandma||S.flags.landRural,art:['farm',()=>PROP.house(250,186),1],title:'할머니의 땅',desc:()=>'할머니가 남기신 시골 밭이 신도시 개발 지역에 들어간대요.',opts:[
    {l:'보상금을 받는다',s:'운',p:.4,run:()=>R()<.4?(S.ad.asset+=30000,{t:'보상금 3억이 나왔어요. 할머니 산소에 꽃을 사 들고 갔어요.',fx:'자산 +3억'}):(S.ad.asset+=2000,{t:'개발 계획이 축소돼서 보상금은 2천만 원이었어요.',fx:'자산 +2천만'})},
    {l:'팔지 않고 둔다',s:'',run:()=>({t:'할머니 밭은 그대로 남겨 두기로 했어요.',fx:''})}]},
  {id:'karma',need:()=>S.flags.lottoReturn,art:['street',()=>PROP.coins(250,186),0],title:'착한 일의 부메랑',desc:()=>'어릴 때 주운 복권을 파출소에 맡겼던 일을 기억하는 경찰관이 연락해 왔어요. 그때 그 복권 주인이 꼭 찾고 싶어 했대요.',opts:[
@@ -3122,8 +3163,8 @@ function krTop(v,T){if(v>=T[0][1])return T[0][0];const last=T[T.length-1];if(v<=
 const fmtTop=t=>t>=100?'하위 10%':t<1?`상위 ${t.toFixed(1)}%`:`상위 ${Math.round(t)}%`;
 function salTier(t,v){if(!v)return ['통계상 쉬었음','근로소득 0원. 국세청 통계에도 안 잡혀요.'];if(t<=1)return ['대한민국 1% 연봉','근로자 100명 중 맨 앞자리. 명절에 친척들이 연봉을 안 물어봐요.'];if(t<=10)return ['억대 연봉 클럽','근로자 10명 중 1명만 들어오는 곳이에요.'];if(t<=20)return ['상위 20% 고소득','회사 단톡방에서 "그 사람"으로 불려요.'];if(t<=50)return ['중위 연봉 이상','딱 절반보다는 앞. 체감은 하위권이에요.'];if(t<=80)return ['중위 연봉 미만','월급날만 부자, 25일부터 거지예요.'];return ['최저 생활선','통장이 스쳐 지나가는 정거장이에요.']}
 function netTier(t,v){if(v<=0)return ['마이너스 인생','갚을 돈이 가진 돈보다 많아요.'];if(t<=1)return ['대한민국 1% 부자','PB 센터에서 먼저 연락이 와요.'];if(t<=11.8)return ['순자산 10억 클럽','대한민국 가구 10곳 중 1곳만 여기 있어요.'];if(t<=43)return ['자산 상위권','집 걱정은 조금 덜해요.'];if(t<=75)return ['평범한 자산','전세 대출 이자가 월세보다 무서워요.'];return ['자산 하위권','부모님 집 주소가 아직 내 주소예요.']}
-function rankDots(t,cls){const n=Math.max(1,Math.min(100,Math.ceil(t>=100?95:t)));return `<div class="dots ${cls}" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i+1<n?'a':i+1===n?'me':'b'}" style="--d:${i*8}ms"></i>`).join('')}</div>`}
-function rankCard(kind,v,t){const [tier,line]=kind==='sal'?salTier(t,v):netTier(t,v);const ppl=Math.max(1,Math.ceil(t>=100?95:t));
+function rankDots(t,cls){const n=Math.max(1,Math.min(100,Math.round(t>=100?95:t)));return `<div class="dots ${cls}" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i+1<n?'a':i+1===n?'me':'b'}" style="--d:${i*8}ms"></i>`).join('')}</div>`}
+function rankCard(kind,v,t){const [tier,line]=kind==='sal'?salTier(t,v):netTier(t,v);const ppl=Math.max(1,Math.round(t>=100?95:t));
   return `<div class="rank ${kind}"><div class="rk-top"><span class="label">${kind==='sal'?'연봉 · 대한민국 근로자':'순자산 · 대한민국 가구'}</span><b class="rk-tier">${tier}</b></div>
    <div class="rk-big"><b class="num" data-count="${v>0?t:100}">${v>0?fmtTop(t):kind==='sal'?'측정 불가':'하위 10%'}</b><span>${kind==='sal'?(v?man(v):'0원'):man(v)}</span></div>
    ${rankDots(t,kind)}<p class="rk-line">${kind==='sal'&&v?`근로자 100명을 줄 세우면 <strong>앞에서 ${ppl}번째</strong>. `:kind==='net'&&v>0?`가구 100곳을 줄 세우면 <strong>앞에서 ${ppl}번째</strong>. `:''}${esc(line)}</p></div>`}
@@ -3152,8 +3193,8 @@ function finalArt(t){
   const M={fire:['city',()=>PROP.coins(70,186)+PROP.sparkle(60,50,1.4),0],star:['stage',()=>PROP.sparkle(60,50,1.6)+PROP.sparkle(260,60),0],coinking:['city',()=>PROP.chartup(250,186)+PROP.money(70,186),0],dzk:['cafe',()=>PROP.cookie(250,186),0],
     cheongyak:['home',()=>PROP.house(250,186),0],doctor:['hospital',()=>'',0],rested:['bedroom',()=>'',2],coinloss:['city',()=>PROP.chartdown(250,186),5],youngkkeul:['home',()=>PROP.house(250,186)+PROP.redtag(50,40,-8),2],
     aireplaced:['office',()=>PROP.robot(250,186)+PROP.box(70,186),5],airesk:['office',()=>PROP.robot(250,186),0],njob:['bedroom',()=>PROP.laptop(70,186)+PROP.camera(250,186),1],quietquit:['subway',()=>'',1],kangaroo:['home',()=>PROP.pot(250,186),1],
-    slowage:['track',()=>'',0],jangthink:['yard',()=>PROP.sparkle(260,40),0],godsaeng:['night',()=>PROP.books(250,186),1],dink:['wedding',()=>PROP.ring(262,100),0],parent:['home',()=>PROP.heart(250,70,1.4),2],solo:['home',()=>PROP.cat(250,186),0],
-    average:['office',()=>'',1],collapse:['hospital',()=>PROP.hospitalbed(80,186),3],healing:['yard',()=>PROP.heart(250,70,1.4),0],scamvictim:['home',()=>PROP.contractX(250,186),5],divorcee:['home',()=>PROP.frame(70,186),2],totowin:['night',()=>PROP.money(250,186)+PROP.phone(70,186,'배당'),2],criminal:['hall',()=>PROP.paper(250,186,'벌금')+PROP.redtag(60,50,-6),5],specok:['office',()=>PROP.trophy(250,186),0],specfail:['street',()=>PROP.rain(),2],goldmedal:['track',()=>PROP.trophy(250,186)+PROP.sparkle(60,50,1.6)+PROP.sparkle(270,40),0],usnurse:['city',()=>PROP.speech(236,52,'Hi mom'),0],lotto:['city',()=>PROP.money(70,186)+PROP.sparkle(260,40,1.5),0],lottobroke:['city',()=>PROP.chartdown(250,186)+PROP.redtag(50,40,-8),5],bizowner:['cafe',()=>PROP.coins(110,100),0],bizfail:['street',()=>PROP.redtag(236,60,8)+PROP.box(70,186),5],exit:['office',()=>PROP.chartup(250,186)+PROP.sparkle(60,50),0],national:['track',()=>PROP.trophy(250,186)+PROP.sparkle(60,50,1.4),0],hero:['street',()=>PROP.ambulance(250,186),0],boomerang:['street',()=>PROP.sparkle(60,50)+PROP.speech(236,52,'기억나?'),1],hakpokout:['wedding',()=>PROP.contractX(250,186),5],licking:['night',()=>PROP.books(250,186)+PROP.paper(70,186,'합격'),1],caregiver:['hospital',()=>PROP.hospitalbed(80,186),2]};
+    slowage:['track',()=>'',0],jangthink:['pension',()=>PROP.sparkle(260,40),0],godsaeng:['night',()=>PROP.books(250,186),1],dink:['wedding',()=>PROP.ring(262,100),0],parent:['home',()=>PROP.heart(250,70,1.4),2],solo:['home',()=>PROP.cat(250,186),0],
+    average:['office',()=>'',1],collapse:['hospital',()=>PROP.hospitalbed(80,186),3],healing:['sea',()=>PROP.heart(250,70,1.4),0],scamvictim:['home',()=>PROP.contractX(250,186),5],divorcee:['home',()=>PROP.frame(70,186),2],totowin:['night',()=>PROP.money(250,186)+PROP.phone(70,186,'배당'),2],criminal:['night',()=>PROP.paper(250,186,'벌금')+PROP.redtag(60,50,-6),5],specok:['office',()=>PROP.trophy(250,186),0],specfail:['street',()=>PROP.rain(),2],goldmedal:['track',()=>PROP.trophy(250,186)+PROP.sparkle(60,50,1.6)+PROP.sparkle(270,40),0],usnurse:['city',()=>PROP.speech(236,52,'Hi mom'),0],lotto:['city',()=>PROP.money(70,186)+PROP.sparkle(260,40,1.5),0],lottobroke:['city',()=>PROP.chartdown(250,186)+PROP.redtag(50,40,-8),5],bizowner:['cafe',()=>PROP.coins(110,100),0],bizfail:['street',()=>PROP.redtag(236,60,8)+PROP.box(70,186),5],exit:['office',()=>PROP.chartup(250,186)+PROP.sparkle(60,50),0],national:['track',()=>PROP.trophy(250,186)+PROP.sparkle(60,50,1.4),0],hero:['street',()=>PROP.ambulance(250,186),0],boomerang:['street',()=>PROP.sparkle(60,50)+PROP.speech(236,52,'기억나?'),1],hakpokout:['wedding',()=>PROP.contractX(250,186),5],licking:['night',()=>PROP.books(250,186)+PROP.paper(70,186,'합격'),1],caregiver:['hospital',()=>PROP.hospitalbed(80,186),2]};
   const a=M[t]||M.average;return artSVG(a[0],a[1](),curAvatar({mood:a[2]}),'c');
 }
 function showFinal(){
@@ -3421,17 +3462,17 @@ artSVG=function(...a){return _artSVG(...a).replace('<svg viewBox="0 0 320 200"',
 // 원래 화면 함수가 그린 결과를 받아 배치 · 조작 · 움직임을 정리합니다 (한국어 · 중국어 · 영어 공용)
 const UI_LANG=(document.documentElement.lang||'ko').slice(0,2);
 const UI={
- ko:{next:'다음',end35:'35세 성적표',path19:'19세 진로',fill:'빈칸 추천 채우기',choose:s=>`${s} 활동 고르기`,filled:(a,b)=>`${a}/${b}`,undo:'되돌리기',cleared:s=>`${s} 칸을 비웠어요`,changed:s=>`${s} 활동을 바꿨어요`,auto:'추천으로 채웠어요',
+ ko:{pick:'하나를 고르세요',more:n=>`모두 ${n}개, 아래에 더 있어요`,next:'다음',end35:'35세 성적표',path19:'19세 진로',fill:'빈칸 추천 채우기',choose:s=>`${s} 활동 고르기`,filled:(a,b)=>`${a}/${b}`,undo:'되돌리기',cleared:s=>`${s} 칸을 비웠어요`,changed:s=>`${s} 활동을 바꿨어요`,auto:'추천으로 채웠어요',
      rRest:'스트레스가 높아서 쉬는 활동을 넣었어요',rEff:'예산 안에서 효율 좋은 활동을 골랐어요',all:'전체',rec:'추천',preview:'이번 계획의 기본 효과',pvNote:'컨디션과 운에 따라 달라져요',stress:'스트레스',study:'학업',
      close:'닫기',sg:['지능','체력','감성','매력','멘탈','인맥','운'],age:n=>`${n}세`,ages:['8세','14세','17세','35세'],record:'생활기록부',school:'학창 시절',adultRec:'지금까지',cont:(n,w)=>`이어하기 · ${n}, ${w}`,
      wipeT:'이어하던 인생이 있어요',wipe:n=>`새로 시작하면 ${n}의 인생은 지워져요. 도감과 기록은 남아요.`,wipeY:'지우고 새로 시작',wipeN:'취소',got:(a,b)=>`${a} / ${b}`,tapTile:'칸을 누르면 설명이 보여요',status:'내 상태 다시 보기',
      share:'결과 이미지 공유',again:'다시 태어나기',life:'인생 요약',copyT:'글로 복사하기',also:'함께 얻은 칭호',slots:'고른 활동',alt:'캐릭터',titleOf:'35세 대표 칭호',saved:'이미지를 저장했어요',failed:'이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요',cardT:'한국에서 살아남기',cardS:'35세 성적표',cardQ:'나는 상위 몇 % 인생일까?',worker:'연봉 · 근로자 중',house:'순자산 · 가구 중'},
- zh:{next:'下一站',end35:'35岁成绩单',path19:'19岁出路',fill:'推荐填满空格',choose:s=>`选择${s}活动`,filled:(a,b)=>`${a}/${b}`,undo:'撤销',cleared:s=>`已清空${s}`,changed:s=>`已更换${s}活动`,auto:'已按推荐填好',
+ zh:{pick:'选一个吧',more:n=>`共${n}个，下面还有`,next:'下一站',end35:'35岁成绩单',path19:'19岁出路',fill:'推荐填满空格',choose:s=>`选择${s}活动`,filled:(a,b)=>`${a}/${b}`,undo:'撤销',cleared:s=>`已清空${s}`,changed:s=>`已更换${s}活动`,auto:'已按推荐填好',
      rRest:'压力偏高，安排了休息活动',rEff:'在预算内选了效率高的活动',all:'全部',rec:'推荐',preview:'本期计划的基础效果',pvNote:'会随状态和运气变化',stress:'压力',study:'学业',
      close:'关闭',sg:['智力','体力','感性','魅力','心态','人脉','运气'],age:n=>`${n}岁`,ages:['8岁','14岁','17岁','35岁'],record:'学生档案',school:'学生时代',adultRec:'至今为止',cont:(n,w)=>`继续 · ${n}，${w}`,
      wipeT:'还有一段人生没走完',wipe:n=>`重新开始会清除${n}的人生。图鉴和纪录会保留。`,wipeY:'清除并重新开始',wipeN:'取消',got:(a,b)=>`${a} / ${b}`,tapTile:'点格子查看说明',status:'先看看我的状态',
      share:'分享结果图片',again:'重新投胎',life:'人生回顾',copyT:'复制文字版',also:'一起获得的称号',slots:'已选活动',alt:'角色',titleOf:'35岁代表称号',saved:'图片已保存',failed:'图片生成失败，请稍后再试',cardT:'在韩国活下去',cardS:'35岁成绩单',cardQ:'我的人生排在前百分之几？',worker:'年薪 · 上班族中',house:'净资产 · 家庭中'},
- en:{next:'Next',end35:'Age-35 report',path19:'Path at 19',fill:'Auto-fill',choose:s=>`Choose ${s.toLowerCase()} activity`,filled:(a,b)=>`${a}/${b}`,undo:'Undo',cleared:s=>`${s} cleared`,changed:s=>`${s} changed`,auto:'Auto-filled',
+ en:{pick:'Pick one',more:n=>`${n} in all, more below`,next:'Next',end35:'Age-35 report',path19:'Path at 19',fill:'Auto-fill',choose:s=>`Choose ${s.toLowerCase()} activity`,filled:(a,b)=>`${a}/${b}`,undo:'Undo',cleared:s=>`${s} cleared`,changed:s=>`${s} changed`,auto:'Auto-filled',
      rRest:'Stress is high, so rest was added',rEff:'Best value picks within your budget',all:'All',rec:'Pick',preview:'Base effect of this plan',pvNote:'Varies with condition and luck',stress:'Stress',study:'Study',
      close:'Close',sg:['Brains','Stam.','Creat.','Charm','Grit','Netw.','Luck'],age:n=>`Age ${n}`,ages:['Age 8','14','17','35'],record:'School record',school:'School days',adultRec:'So far',cont:(n,w)=>`Continue · ${n}, ${w}`,
      wipeT:'You have a life in progress',wipe:n=>`Starting over erases ${n}’s life. Collections and records stay.`,wipeY:'Erase and start over',wipeN:'Cancel',got:(a,b)=>`${a} / ${b}`,tapTile:'Tap a tile to read about it',status:'Check my status first',
@@ -3534,8 +3575,49 @@ openSheet=function(html){
   card.querySelectorAll('.seal').forEach(s=>{s.style.animationDelay='.32s';s.classList.add('land')});
   if(card.querySelector('.seal'))setTimeout(()=>buzz(14),RM.matches?0:480);
   for(const k of ['app','dock'])$(k).inert=true;
-  card.tabIndex=-1;card.focus({preventScroll:true});
+  card.classList.remove('wide','n3','m2','m3','tight');card.tabIndex=-1;card.focus({preventScroll:true});queueMicrotask(()=>{spread();moreCue()});
 };
+// PC에서는 창을 펼친 서류처럼 두 쪽으로: 왼쪽 그림과 질문, 오른쪽 선택지. 그래도 길면 세 쪽.
+// (한 줄로 두면 노트북에서 그림이 창을 다 차지해 선택지가 화면 밖으로 밀려요)
+function spread(){
+  const card=$('sheetCard'),has=q=>card.querySelector(':scope>'+q),long=()=>card.scrollHeight>card.clientHeight+2;
+  if(!PC.matches||$('sheet').hidden||has('.pg'))return;
+  if(!has('.scene')){card.classList.toggle('tight',!!has('.chatroom')&&long());return} // 그림이 없는 창은 한 줄 그대로
+  const was=document.activeElement;spread.was=[...card.children];
+  const x=has('.ux-x'),lab=has('.label'),pic=has('.scene');if(pic&&lab&&lab.nextElementSibling===pic)lab.before(pic);
+  // 성적통지표는 1쪽 성적, 2쪽 있었던 일, 3쪽 가족 반응 순서로
+  const chat=has('.report')&&has('.chatroom');if(chat){let e=card.lastElementChild;while(e.matches('.btn'))e=e.previousElementSibling;e.after(chat)}
+  const kids=[...card.children].filter(e=>e!==x),n=card.querySelectorAll('.opt').length,at=kids.findIndex(e=>e.matches('.opt')||e.querySelector('.opt'));
+  const lay=(k,cuts)=>{card.querySelectorAll(':scope>.pg').forEach(e=>e.remove());card.classList.toggle('n3',k===3);const ps=Array.from({length:k},()=>el('<div class="pg"></div>'));card.append(...ps);let i=0;ps.forEach((g,j)=>{const to=cuts[j]??kids.length;g.append(...kids.slice(i,to));i=to});return ps};
+  card.classList.add('wide');let ps;
+  if(n>1&&at>0){if(n>10)card.classList.add('m3');else if(n>5)card.classList.add('m2');ps=lay(2,[at]);ps[1].prepend(el(`<p class="pgh">${UI.pick}</p>`))}
+  else{
+    // 높이가 가장 고르게 나뉘는 곳에서 쪽을 넘겨요 (제목과 그림은 첫 쪽에, 이름표만 홀로 남지 않게)
+    const lo=1+Math.max(...['.scene,.chatroom','.label','h2,h3'].map(q=>kids.findIndex(e=>e.matches(q)))),ok=i=>i>=lo&&i<kids.length&&!kids[i-1].matches('.label')||i===lo;
+    const best=k=>{lay(k,[kids.length]);const h=kids.map(e=>e.offsetHeight+16),sum=(a,b)=>h.slice(a,b).reduce((t,v)=>t+v,0)+(kids.slice(a,b).every(e=>e.matches('.btn'))?90:0);let r=null,m=1e9;
+      for(let i=lo;i<kids.length;i++){if(!ok(i))continue;if(k===2){const v=Math.max(sum(0,i),sum(i));if(v<m)m=v,r=[i]}else for(let j=i+1;j<kids.length;j++){if(!ok(j))continue;const v=Math.max(sum(0,i),sum(i,j),sum(j));if(v<m)m=v,r=[i,j]}}return r};
+    const two=best(2);if(!two){lay(1,[]);card.append(...kids);has('.pg').remove();card.classList.remove('wide');return}
+    ps=lay(2,two);if((chat||long())&&innerWidth>=1240){const t=best(3);ps=t?lay(3,t):lay(2,two)}
+  }
+  card.classList.toggle('tight',long());
+  // 마지막 쪽: 내용이 적으면 가운데로 모으고, 많으면 버튼을 맨 아래에
+  const end=ps[ps.length-1],bt=[...end.children];let i=bt.length;while(i&&bt[i-1].matches('.btn'))i--;
+  if(n<2&&!chat&&bt.reduce((t,e)=>t+e.offsetHeight+16,28)<end.offsetHeight*.8)end.classList.add('mid');else if(bt[i])bt[i].classList.add('push');
+  card.scrollTop=0;if(was&&was!==card&&card.contains(was))was.focus({preventScroll:true});
+}
+// 창이 열린 채로 브라우저 폭이 바뀌면 다시 맞추기 (좁아지면 원래 순서 한 줄로)
+PC.addEventListener('change',()=>{const card=$('sheetCard');if($('sheet').hidden)return;const m=card.querySelector('.more');if(m)m.remove();
+  if(card.querySelector(':scope>.pg')){const was=document.activeElement;card.append(...spread.was);card.querySelectorAll(':scope>.pg').forEach(e=>e.remove());card.querySelectorAll('.push').forEach(e=>e.classList.remove('push'));card.classList.remove('wide','n3','m2','m3','tight');if(was&&card.contains(was))was.focus({preventScroll:true})}
+  spread();moreCue()});
+addEventListener('resize',()=>{if(!$('sheet').hidden)moreCue()});
+// 선택지가 화면 아래로 더 있으면 알려 주기: 아래 가장자리 그늘 + (PC) 제목 줄에 개수
+function moreCue(){
+  const card=$('sheetCard'),n=card.querySelectorAll('.opt').length,on=n>0&&card.scrollHeight>card.clientHeight+24,h=card.querySelector('.pgh');let m=card.querySelector('.more');card.onscroll=null;
+  if(h)h.textContent=UI.pick+(on?' · '+UI.more(n):'');
+  if(!on){if(m)m.remove();return}
+  if(!m){m=el('<div class="more" aria-hidden="true"></div>');([...card.querySelectorAll(':scope>.pg')].pop()||card).append(m)}
+  (card.onscroll=()=>m.classList.toggle('off',card.scrollTop+card.clientHeight>card.scrollHeight-24))();
+}
 closeSheet=function(){
   const sh=$('sheet');if(sh.classList.contains('ux-closing'))return;
   for(const k of ['app','dock'])$(k).inert=false;
