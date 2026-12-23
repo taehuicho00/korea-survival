@@ -553,7 +553,7 @@ function migrate(s){
     s.v=SAVE_V;return s;
   }catch(e){return null}
 }
-function safeResume(s){const m=migrate(JSON.parse(JSON.stringify(s)));if(!m){ls.del(KEY);renderIntro();return}S=m;try{S.phase==='adult'?renderAdult():renderHome()}catch(e){ls.del(KEY);S=null;renderIntro();openSheet(`<span class="label">Update</span><h2 class="sheet-title">The game got updated</h2><p class="lead">Lives from the old version can't continue. Start a new life. Your collection and records are safe.</p><button class="btn" id="ok">OK</button>`);$('ok').onclick=closeSheet}}
+function safeResume(s){const m=migrate(JSON.parse(JSON.stringify(s)));if(!m){ls.del(KEY);renderIntro();return}S=m;try{if(S.rp){S.rp=0;if(S.t>=TURNS.length-1)S.phase='exam';else{S.t+=1;prepTurn();save()}}S.phase==='adult'?renderAdult():S.phase==='exam'?finale():renderHome()}catch(e){ls.del(KEY);S=null;renderIntro();openSheet(`<span class="label">Update</span><h2 class="sheet-title">The game got updated</h2><p class="lead">Lives from the old version can't continue. Start a new life. Your collection and records are safe.</p><button class="btn" id="ok">OK</button>`);$('ok').onclick=closeSheet}}
 function addRecord(r){const a=ls.get(RKEY,[]);a.push(r);a.sort((x,y)=>y.score-x.score);ls.set(RKEY,a.slice(0,5))}
 let S=null,D=null;
 
@@ -1622,7 +1622,7 @@ function renderIntro(){
     <h1>You only live once,<br>so plan your schedule</h1>
     <p>Cram school or video games? Your call. After school comes your first job, crypto, the housing lottery and the AI era, then your <strong>salary and net worth at 35</strong>.</p>
   </section>
-  ${saved&&saved.v>=5&&(saved.phase==='home'||saved.phase==='adult')?`<div class="card between"><div><div class="label">Continue</div><strong>${esc(saved.name)}</strong> <span class="muted">· ${saved.phase==='adult'?"Adult years":TURNS[saved.t].label}</span></div><button class="btn small" id="resume">Resume</button></div>`:''}
+  ${saved&&saved.v>=5&&(saved.phase==='home'||saved.phase==='adult'||saved.phase==='exam')?`<div class="card between"><div><div class="label">Continue</div><strong>${esc(saved.name)}</strong> <span class="muted">· ${saved.phase==='adult'?"Adult years":TURNS[saved.t].label}</span></div><button class="btn small" id="resume">Resume</button></div>`:''}
   <button class="btn" id="new">Start a new life</button>
   ${RANK_URL?"<button class=\"btn ghost\" id=\"rank\">🏆 Full rankings</button>":''}
   ${dexBlock("Age 35 title collection",TITLE_ORDER,tx,id=>TITLES[id].n,id=>TITLES[id].d)}
@@ -1798,7 +1798,8 @@ function showReport(r){
     ${r.moments.length?`<div><div class="label" style="margin-bottom:4px">Moments from this stage</div>${r.moments.map(m=>`<p style="margin:2px 0">· ${esc(m)}</p>`).join('')}</div>`:''}
     <div><div class="label" style="margin-bottom:4px">School record · Teacher's comments</div><p class="comment">${esc(r.comment)}</p></div>
     <button class="btn" id="ok">${last?"To the final boss":"Next stage"}</button>`);
-  $('ok').onclick=()=>{closeSheet();if(last){finale();return}S.t+=1;prepTurn();save();renderHome()};
+  S.rp=1;save();
+  $('ok').onclick=()=>{closeSheet();S.rp=0;if(last){finale();return}S.t+=1;prepTurn();save();renderHome()};
 }
 
 // ===================== 19세 관문 =====================
@@ -2888,7 +2889,7 @@ function renderAdult(){
       ${realityLine(ch.key)?`<p class="tiny" style="margin:0">${esc(realityLine(ch.key))}</p>`:''}
       ${chatHTML(famRoom(),adultChat(ch.key,r))}<button class="btn" id="ok">${A.ch>=chapters().length?"See my age-35 report card":"Next"}</button>`);
     $('ok').onclick=()=>{closeSheet();afterChapter(ch.key)};
-  }},null,false);
+  }},null,true);
 }
 function adResultArt(key){
   const A=S.ad,f=A.flags;let k=key;
@@ -3220,7 +3221,7 @@ if(ART_ON){
   const _avatarSVG=avatarSVG;
   avatarSVG=function(o){
     try{
-      const st=Math.max(0,Math.min(3,o.stage??3)),m=Math.max(0,Math.min(3,o.mood||0)),of=o.outfit||'kid',g=o.g==='여'?'f':'m';
+      const st=Math.max(0,Math.min(3,o.stage??3)),m=[0,1,2,3,2,3,0,2][o.mood||0]??1,of=o.outfit||'kid',g=o.g==='여'?'f':'m';
       const key=st<3?ART_AGE[st]+'_'+m:(ART_OUTFITS.has(of)&&of!=='office'?'o_'+of:'30_'+m);
       const href=artURL('c/'+g+'/'+key+'.webp');
       if(o.bg){
@@ -3314,8 +3315,8 @@ if(ART_ON){
 .act.ux-rec{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
 .ux-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;vertical-align:2px}
 /* 토스트 */
-.ux-toast{position:fixed;left:50%;bottom:calc(var(--ux-dock,84px) + 10px);transform:translate(-50%,12px);opacity:0;z-index:30;width:min(calc(100% - 32px),488px);min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:#30343B;color:#fff;font-size:14px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .2s var(--e-out),opacity .2s}
-.ux-toast.on{transform:translate(-50%,0);opacity:1}
+.ux-toast{position:fixed;left:50%;bottom:calc(var(--ux-dock,84px) + 10px);transform:translate(-50%,12px);opacity:0;z-index:30;width:min(calc(100% - 32px),488px);min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:12px;background:#30343B;color:#fff;font-size:14px;font-weight:500;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .2s var(--e-out),opacity .2s,visibility .2s;visibility:hidden;pointer-events:none}
+.ux-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
 .ux-toast button{border:0;background:none;color:#FFE29A;font-weight:700;font-size:14px;padding:10px 12px;min-height:44px;border-radius:8px}
 .ux-toast small{display:block;color:#C9CCD3;font-size:12px}
 /* 숫자·막대 */
@@ -3526,11 +3527,13 @@ if(ART_ON){
 })();
 
 // ===================== 부팅 =====================
-$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!$('sheetCard').querySelector('#ok,#go'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden&&!$('sheetCard').querySelector('#ok,#go'))closeSheet()});
+// 바깥 누르기 · Esc = 그 시트의 닫기 버튼을 누른 것과 같게. 닫기 버튼이 없는 시트(꼭 골라야 하는 선택)는 닫히지 않아요
+const dismissSheet=()=>{if($('sheet').hidden)return;const x=$('sheetCard').querySelector('#later,#cls,#cf-no,#m-close,#donx,#rkx,[data-close]');if(x)x.click()};
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')dismissSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dismissSheet()});
 function start(data){
   const s=(data&&data.S)||null;
-  if(s&&s.v>=5&&(s.phase==='home'||s.phase==='adult'))safeResume(s);else renderIntro();
+  if(s&&s.v>=5&&(s.phase==='home'||s.phase==='adult'||s.phase==='exam'))safeResume(s);else renderIntro();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
