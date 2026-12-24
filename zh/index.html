@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-s9UNlg7EazWbh1kvJD3JczNXG3v8EhkSbipFn8BeceI=' 'sha256-WP48p7gJJEhvKhc600jHyz/B/BqWQT9YC8HdJnFIIhc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-mZYqpnfUDmeJVkVFdohtImn3HUbjdBBHQm4ATo3bMjg=' 'sha256-WP48p7gJJEhvKhc600jHyz/B/BqWQT9YC8HdJnFIIhc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>在韩国活下去</title>
 <meta name="description" content="从八岁开学典礼到三十五岁银行卡余额。40种出路、150种职业。韩国人生模拟网页游戏。">
@@ -4557,8 +4557,8 @@ class LiveFX{
 // ---------- 장면 찾기 · 그리기 ----------
 const LIVE_SLOT=[],STAGE_SLOT=[];let liveRAF=0,liveOff=false,liveFail=-1e9,liveTurn='',livePlan='',liveLast=0,liveKick=0,stageGL=null;
 // 느린 기기 배려: 0 전부 · 1 배경을 작고 느리게 · 2 배경 그림은 멈춤 · 3 모두 멈춤. 느렸던 기기는 사흘 동안 기억
-const LVKEY='krsurvive:live',lvOld=ls.get(LVKEY,null);let liveLv=lvOld&&Date.now()-lvOld[1]<2592e5?clamp(lvOld[0]|0,0,3):0,lvN=0,lvSum=0,lvPrev=0;if(liveLv===3)liveOff=true;
-const liveSlow=now=>{const d=now-lvPrev;lvPrev=now;if(d<=0||d>5000||now<1800||navigator.webdriver)return;lvSum+=Math.min(d,400);const m=lvSum/++lvN,bad=lvN>11&&m>95;if(lvN<45&&!bad)return;lvN=lvSum=0; // 아주 느리면 열두 장만 보고 바로 두 단계. 자동 시험에서는 재지 않음
+const LVKEY='krsurvive:slow',lvOld=ls.get(LVKEY,null);let liveLv=lvOld&&Date.now()-lvOld[1]<2592e5?clamp(lvOld[0]|0,0,3):0,lvN=0,lvSum=0,lvPrev=0,lvCost=0;if(liveLv===3)liveOff=true;
+const liveSlow=now=>{const d=now-lvPrev;lvPrev=now;if(d<=0||now<1800||navigator.webdriver)return;if(d>400&&lvCost<120){lvN=lvSum=0;return}lvSum+=Math.min(d,400);const m=lvSum/++lvN,bad=lvN>11&&m>95;if(lvN<45&&!bad)return;lvN=lvSum=0; // 아주 느리면 열두 장만 보고 바로 두 단계. 창이 가려져 브라우저가 일부러 늦춘 것(간격은 긴데 그리는 일은 금방 끝남)과 자동 시험은 재지 않음
   if(m>44&&liveLv<3){liveLv=Math.min(3,liveLv+(bad?2:1));if(liveLv>1)ls.set(LVKEY,[liveLv,Date.now()]);if(liveLv===3)liveStill();else if(liveLv===2)stageStill();else STAGE_SLOT.forEach(b=>b.on&&stagePlace(b))}};
 const livePlace=s=>{const a=s.im.getBoundingClientRect(),b=s.box.getBoundingClientRect(),st=s.a.c.style,p=(v,w)=>(v/w*100).toFixed(3)+'%';if(!b.width||!a.width)return;s.rect=[a.left-b.left,a.top-b.top,a.width,a.height];st.left=p(a.left-b.left,b.width);st.top=p(a.top-b.top,b.height);st.width=p(a.width,b.width);st.height=p(a.height,b.height)};
 // 배경 좌표(320×200) → 장면 상자 안의 px: 배율 k, 왼쪽 위 x·y
@@ -4627,7 +4627,7 @@ function liveScan(){
 }
 function liveGo(){if(!liveRAF&&!document.hidden&&!liveNo())liveRAF=requestAnimationFrame(liveTick);if(!liveRAF)lvPrev=0}
 function liveTick(now){
-  liveRAF=0;if(liveNo())return;const kick=liveKick>0&&liveKick--,ok=s=>kick?s.on&&s.box.isConnected&&!(s.a&&s.a.dead):liveShown(s),L=LIVE_SLOT.filter(ok),B=STAGE_SLOT.filter(ok);if(now<liveLast)liveLast=0;if(!L.length&&!B.length){lvPrev=0;return}
+  liveRAF=0;if(liveNo())return;const t0=performance.now();const kick=liveKick>0&&liveKick--,ok=s=>kick?s.on&&s.box.isConnected&&!(s.a&&s.a.dead):liveShown(s),L=LIVE_SLOT.filter(ok),B=STAGE_SLOT.filter(ok);if(now<liveLast)liveLast=0;if(!L.length&&!B.length){lvPrev=0;return}
   if(!lvPrev)lvPrev=now;else liveSlow(now);if(liveOff)return;
   if(now-liveLast>=(L.some(s=>s.a.act)?0:30)){ // 가만히 있을 때는 초당 30장으로 배터리를 아낌
     liveLast=now;for(const s of L)s.a.frame(now);
@@ -4635,7 +4635,7 @@ function liveTick(now){
       if(s&&s.a.px&&s.rect&&!s.a.act){const [k,x,y]=s.a.px,q=s.rect[2]/s.a.pp.w,o=s.a.o;b.fx.emit(k,(s.rect[0]+(x+o.x1)*q-b.x)/b.k,(s.rect[1]+(y+o.y1)*q-b.y)/b.k,o,t,q/b.k)}
       const w=s&&s.rect&&!(s.a.act&&s.a.act[0]==='walk')?[(s.rect[0]+s.rect[2]*s.a.nx/s.a.pp.w-b.x)/b.k,(s.rect[1]+s.rect[3]*.07-b.y)/b.k,s.rect[3]*.92/b.k]:null;b.fx.draw(t,[b.k*b.d,b.x*b.d,b.y*b.d],w)}
   }
-  liveGo();
+  lvCost=performance.now()-t0;liveGo();
 }
 new MutationObserver(liveScan).observe($('app'),{childList:true,subtree:true});
 new MutationObserver(liveScan).observe($('sheet'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
