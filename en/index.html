@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QHVTpHOgFHAJ6FAL6jzjy9yrmgE1qRq+lGit9by3yqQ=' 'sha256-WP48p7gJJEhvKhc600jHyz/B/BqWQT9YC8HdJnFIIhc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4LqV8GM5kpMlRi5C7ZB56isO/leOlzdqKabuXxhEg0c=' 'sha256-WP48p7gJJEhvKhc600jHyz/B/BqWQT9YC8HdJnFIIhc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Surviving Korea</title>
 <meta name="description" content="From first-grade orientation to your bank balance at 35. 40 paths, 150 jobs. A Korean life-sim web game.">
@@ -3469,6 +3469,11 @@ function actPose(o,st,m){
   let a=o.act!==undefined?o.act:artAct;if(!a||o.bg)return '';const f=a[0]==='!';if(f)a=a.slice(1);else if(m>1)return '';
   a=DO_ACT[a]||a;if(a==='home')a=st===1||st===2?'w':'';if(a==='w')a='w'+ART_AGE[Math.min(st,2)];return ART_ACT.has(a)?a:'';
 }
+// 활동마다 어울리는 곳에서. 손에 든 것과 옆 소품이 겹치지 않게 고침
+Object.assign(ACT_ART,{self:['bedroom',()=>''],read:['home',()=>PROP.books(250,186)],sci:['classroom',()=>PROP.books(60,124)],code:['bedroom',()=>''],music:['stage',()=>''],yt:['bedroom',()=>PROP.heart(250,80,1.4)],look:['salon',()=>PROP.sparkle(250,80,1.2)],care:['hospital',()=>PROP.heart(250,80,1.4)],art:['classroom',()=>PROP.easel(250,186)],tkd:['hall',()=>'']});
+// 홈 화면도 방금 고른 활동을 하는 곳으로 (성적 · 상금처럼 결과를 미리 말하는 소품은 빼고). 아직 안 골랐으면 그 시절의 배경
+const HOME_PROP={hak:()=>PROP.books(60,124),read:()=>PROP.books(250,186),sci:()=>PROP.books(60,124),debate:()=>PROP.podium(74,186),art:()=>PROP.easel(250,186),cook:()=>PROP.pot(70,186),farm:()=>PROP.sprout(250,186)};
+const _sceneSVG=sceneSVG;sceneSVG=(stage,avatar)=>{const a=S&&S.phase==='home'&&artAct,b=a&&ACT_ART[a];return b?artSVG(b[0],HOME_PROP[a]?HOME_PROP[a]():'',avatar,'c'):_sceneSVG(stage,avatar)};
 const jobBG=()=>S&&S.ad&&S.phase!=='home'?((JOB_LOOK[S.ad.jobId]||[])[1]||(GI[jg()]||GI.corp).bg):'city';
 avatarSVG=function(o){
   const st=clamp(o.stage??3,0,3),href=artURL(spritePath(o));
@@ -3938,7 +3943,7 @@ renderHome=function(){
   }
   const fm=isFem(S.gender)?'f':'m',ag=ART_AGE[Math.min(3,TURNS[Math.min(7,S.t+1)].scene)];
   // 곧 고를 활동의 동작 그림부터, 그다음 표정과 배경
-  preloadArt(actFiles([...(first?EASY.flat():[]),...Object.keys(DO_ACT)],fm,tu.scene).concat([0,1,2,3,4,5,6,7].flatMap(m=>[`c/${fm}/${ART_AGE[tu.scene]}_${m}.webp`,`c/${fm}/${ag}_${m}.webp`])).concat(['yard','classroom','bedroom','night','street','home','hall','track','pcbang','stage','cafe'].map(b=>`bg/${b}.webp`)));
+  preloadArt(actFiles([...(first?EASY.flat():[]),...Object.keys(DO_ACT)],fm,tu.scene).concat([0,1,2,3,4,5,6,7].flatMap(m=>[`c/${fm}/${ART_AGE[tu.scene]}_${m}.webp`,`c/${fm}/${ag}_${m}.webp`])).concat(['bedroom','classroom','home','track','stage','pcbang','cafe','street','yard','kitchen','farm','salon','hall','hospital','night'].map(b=>`bg/${b}.webp`)));
 };
 const _adv=advance;
 advance=function(){_adv();if(S.rp)ls.set(GKEY,1)};
